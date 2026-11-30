@@ -11,6 +11,7 @@ import { DossierAffectation } from '../model/DossierAffectation';
 import { DossierBaseRattachement } from '../model/DossierBaseRattachement';
 import { FilRougeMessage } from '../model/FilRougeMessage';
 import { PieceJointe } from '../model/PieceJointe';
+import { PorteConnaissanceMembre } from '../model/PorteConnaissanceMembre';
 import { PrescriptionAnalyseDeRisque } from '../model/PrescriptionAnalyseDeRisque';
 import { RapportEtude } from '../model/RapportEtude';
 import { RapportVisite } from '../model/RapportVisite';
@@ -168,8 +169,8 @@ export class DossiersAPI extends Core {
                 if (parsedData && parsedData.workflows_actifs) {
                     parsedData.workflows_actifs = new Set(parsedData.workflows_actifs);
                 }
-                if (parsedData && parsedData.erp.descriptif_technique.analyse_risque?.activites_secondaire) {
-                    parsedData.erp.descriptif_technique.analyse_risque.activites_secondaire = new Set(parsedData.erp.descriptif_technique.analyse_risque.activites_secondaire);
+                if (parsedData && parsedData.erp.descriptif_technique.analyse_risque?.autres_activites) {
+                    parsedData.erp.descriptif_technique.analyse_risque.autres_activites = new Set(parsedData.erp.descriptif_technique.analyse_risque.autres_activites);
                 }
                 if (parsedData && parsedData.erp.descriptif_technique.analyse_risque?.type_cloisonnement) {
                     parsedData.erp.descriptif_technique.analyse_risque.type_cloisonnement = new Set(parsedData.erp.descriptif_technique.analyse_risque.type_cloisonnement);
@@ -239,6 +240,34 @@ export class DossiersAPI extends Core {
     }
     
     /**
+     * Récupération des détails du porté à connaissance des membres d'un dossier de type erp:porte_connaissance_membre.
+     */
+    getPorteConnaissanceMembreDossier(
+        dossierId: string
+    ) : Promise<AxiosResponse<PorteConnaissanceMembre>>
+    {
+        const pathVariable = { 'dossier_id': (new String(dossierId)).toString() };
+        return this.request({
+            method: 'GET',
+            endpoint: Utils.constructPath(pathVariable, '/dossiers/{dossier_id}/porte_connaissance_membre'),
+            transformResponse: [(data, _headers, status) => {
+                if (!data) return data;
+                if (status !== undefined && status >= 400) {
+                    // Réponse d'erreur : on tente de parser le JSON (ex: application/problem+json)
+                    // pour que error.response.data soit exploitable, sinon on garde le corps brut.
+                    try {
+                        return JSON.parse(data);
+                    } catch {
+                        return data;
+                    }
+                }
+                const parsedData = JSON.parse(data);
+                return parsedData;
+            }]
+        });
+    }
+    
+    /**
      * Récupération de la liste des prescriptions sur le rapport d'étude.
      */
     getPrescriptionsRapportEtudeDossier(
@@ -289,8 +318,8 @@ export class DossiersAPI extends Core {
                     }
                 }
                 const parsedData = JSON.parse(data);
-                if (parsedData && parsedData.analyse_risque?.activites_secondaire) {
-                    parsedData.analyse_risque.activites_secondaire = new Set(parsedData.analyse_risque.activites_secondaire);
+                if (parsedData && parsedData.analyse_risque?.autres_activites) {
+                    parsedData.analyse_risque.autres_activites = new Set(parsedData.analyse_risque.autres_activites);
                 }
                 if (parsedData && parsedData.analyse_risque?.type_cloisonnement) {
                     parsedData.analyse_risque.type_cloisonnement = new Set(parsedData.analyse_risque.type_cloisonnement);
@@ -551,6 +580,36 @@ export class DossiersAPI extends Core {
     }
     
     /**
+     * Mise à jour du porté à connaissance des membres d'un dossier de type erp:porte_connaissance_membre en définissant les valeurs des paramètres transmis. Tous les paramètres non fournis resteront inchangés.
+     */
+    patchPorteConnaissanceMembreDossier(
+        dossierId: string,
+        params : any
+    ) : Promise<AxiosResponse<PorteConnaissanceMembre>>
+    {
+        const pathVariable = { 'dossier_id': (new String(dossierId)).toString() };
+        return this.request({
+            method: 'PATCH',
+            endpoint: Utils.constructPath(pathVariable, '/dossiers/{dossier_id}/porte_connaissance_membre'),
+            transformResponse: [(data, _headers, status) => {
+                if (!data) return data;
+                if (status !== undefined && status >= 400) {
+                    // Réponse d'erreur : on tente de parser le JSON (ex: application/problem+json)
+                    // pour que error.response.data soit exploitable, sinon on garde le corps brut.
+                    try {
+                        return JSON.parse(data);
+                    } catch {
+                        return data;
+                    }
+                }
+                const parsedData = JSON.parse(data);
+                return parsedData;
+            }],
+            body: Utils.payloadFilter(params)
+        });
+    }
+    
+    /**
      * Mise à jour du rapport d'étude en définissant les valeurs des paramètres transmis. Tous les paramètres non fournis resteront inchangés.
      */
     patchRapportEtudeDossier(
@@ -574,8 +633,8 @@ export class DossiersAPI extends Core {
                     }
                 }
                 const parsedData = JSON.parse(data);
-                if (parsedData && parsedData.analyse_risque?.activites_secondaire) {
-                    parsedData.analyse_risque.activites_secondaire = new Set(parsedData.analyse_risque.activites_secondaire);
+                if (parsedData && parsedData.analyse_risque?.autres_activites) {
+                    parsedData.analyse_risque.autres_activites = new Set(parsedData.analyse_risque.autres_activites);
                 }
                 if (parsedData && parsedData.analyse_risque?.type_cloisonnement) {
                     parsedData.analyse_risque.type_cloisonnement = new Set(parsedData.analyse_risque.type_cloisonnement);
@@ -775,8 +834,8 @@ export class DossiersAPI extends Core {
                 if (parsedData && parsedData.workflows_actifs) {
                     parsedData.workflows_actifs = new Set(parsedData.workflows_actifs);
                 }
-                if (parsedData && parsedData.erp.descriptif_technique.analyse_risque?.activites_secondaire) {
-                    parsedData.erp.descriptif_technique.analyse_risque.activites_secondaire = new Set(parsedData.erp.descriptif_technique.analyse_risque.activites_secondaire);
+                if (parsedData && parsedData.erp.descriptif_technique.analyse_risque?.autres_activites) {
+                    parsedData.erp.descriptif_technique.analyse_risque.autres_activites = new Set(parsedData.erp.descriptif_technique.analyse_risque.autres_activites);
                 }
                 if (parsedData && parsedData.erp.descriptif_technique.analyse_risque?.type_cloisonnement) {
                     parsedData.erp.descriptif_technique.analyse_risque.type_cloisonnement = new Set(parsedData.erp.descriptif_technique.analyse_risque.type_cloisonnement);
@@ -817,6 +876,36 @@ export class DossiersAPI extends Core {
                 if (parsedData && parsedData.auteur?.roles) {
                     parsedData.auteur.roles = new Set(parsedData.auteur.roles);
                 }
+                return parsedData;
+            }],
+            body: Utils.payloadFilter(params)
+        });
+    }
+    
+    /**
+     * Mise à jour du porté à connaissance des membres d'un dossier de type erp:porte_connaissance_membre en définissant les valeurs des paramètres transmis. Tous les paramètres non fournis resteront inchangés.
+     */
+    postPorteConnaissanceMembreDossier(
+        dossierId: string,
+        params : any
+    ) : Promise<AxiosResponse<PorteConnaissanceMembre>>
+    {
+        const pathVariable = { 'dossier_id': (new String(dossierId)).toString() };
+        return this.request({
+            method: 'POST',
+            endpoint: Utils.constructPath(pathVariable, '/dossiers/{dossier_id}/porte_connaissance_membre'),
+            transformResponse: [(data, _headers, status) => {
+                if (!data) return data;
+                if (status !== undefined && status >= 400) {
+                    // Réponse d'erreur : on tente de parser le JSON (ex: application/problem+json)
+                    // pour que error.response.data soit exploitable, sinon on garde le corps brut.
+                    try {
+                        return JSON.parse(data);
+                    } catch {
+                        return data;
+                    }
+                }
+                const parsedData = JSON.parse(data);
                 return parsedData;
             }],
             body: Utils.payloadFilter(params)
@@ -877,8 +966,8 @@ export class DossiersAPI extends Core {
                     }
                 }
                 const parsedData = JSON.parse(data);
-                if (parsedData && parsedData.analyse_risque?.activites_secondaire) {
-                    parsedData.analyse_risque.activites_secondaire = new Set(parsedData.analyse_risque.activites_secondaire);
+                if (parsedData && parsedData.analyse_risque?.autres_activites) {
+                    parsedData.analyse_risque.autres_activites = new Set(parsedData.analyse_risque.autres_activites);
                 }
                 if (parsedData && parsedData.analyse_risque?.type_cloisonnement) {
                     parsedData.analyse_risque.type_cloisonnement = new Set(parsedData.analyse_risque.type_cloisonnement);

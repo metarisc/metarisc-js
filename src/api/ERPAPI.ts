@@ -44,8 +44,8 @@ export class ERPAPI extends Core {
                     }
                 }
                 const parsedData = JSON.parse(data);
-                if (parsedData && parsedData.descriptif_technique.analyse_risque?.activites_secondaire) {
-                    parsedData.descriptif_technique.analyse_risque.activites_secondaire = new Set(parsedData.descriptif_technique.analyse_risque.activites_secondaire);
+                if (parsedData && parsedData.descriptif_technique.analyse_risque?.autres_activites) {
+                    parsedData.descriptif_technique.analyse_risque.autres_activites = new Set(parsedData.descriptif_technique.analyse_risque.autres_activites);
                 }
                 if (parsedData && parsedData.descriptif_technique.analyse_risque?.type_cloisonnement) {
                     parsedData.descriptif_technique.analyse_risque.type_cloisonnement = new Set(parsedData.descriptif_technique.analyse_risque.type_cloisonnement);
@@ -417,8 +417,8 @@ export class ERPAPI extends Core {
                     }
                 }
                 const parsedData = JSON.parse(data);
-                if (parsedData && parsedData.descriptif_technique.analyse_risque?.activites_secondaire) {
-                    parsedData.descriptif_technique.analyse_risque.activites_secondaire = new Set(parsedData.descriptif_technique.analyse_risque.activites_secondaire);
+                if (parsedData && parsedData.descriptif_technique.analyse_risque?.autres_activites) {
+                    parsedData.descriptif_technique.analyse_risque.autres_activites = new Set(parsedData.descriptif_technique.analyse_risque.autres_activites);
                 }
                 if (parsedData && parsedData.descriptif_technique.analyse_risque?.type_cloisonnement) {
                     parsedData.descriptif_technique.analyse_risque.type_cloisonnement = new Set(parsedData.descriptif_technique.analyse_risque.type_cloisonnement);
@@ -555,8 +555,8 @@ export class ERPAPI extends Core {
                 if (parsedData && parsedData.workflows_actifs) {
                     parsedData.workflows_actifs = new Set(parsedData.workflows_actifs);
                 }
-                if (parsedData && parsedData.erp.descriptif_technique.analyse_risque?.activites_secondaire) {
-                    parsedData.erp.descriptif_technique.analyse_risque.activites_secondaire = new Set(parsedData.erp.descriptif_technique.analyse_risque.activites_secondaire);
+                if (parsedData && parsedData.erp.descriptif_technique.analyse_risque?.autres_activites) {
+                    parsedData.erp.descriptif_technique.analyse_risque.autres_activites = new Set(parsedData.erp.descriptif_technique.analyse_risque.autres_activites);
                 }
                 if (parsedData && parsedData.erp.descriptif_technique.analyse_risque?.type_cloisonnement) {
                     parsedData.erp.descriptif_technique.analyse_risque.type_cloisonnement = new Set(parsedData.erp.descriptif_technique.analyse_risque.type_cloisonnement);
@@ -603,8 +603,8 @@ export class ERPAPI extends Core {
                 if (parsedData && parsedData.workflows_actifs) {
                     parsedData.workflows_actifs = new Set(parsedData.workflows_actifs);
                 }
-                if (parsedData && parsedData.erp.descriptif_technique.analyse_risque?.activites_secondaire) {
-                    parsedData.erp.descriptif_technique.analyse_risque.activites_secondaire = new Set(parsedData.erp.descriptif_technique.analyse_risque.activites_secondaire);
+                if (parsedData && parsedData.erp.descriptif_technique.analyse_risque?.autres_activites) {
+                    parsedData.erp.descriptif_technique.analyse_risque.autres_activites = new Set(parsedData.erp.descriptif_technique.analyse_risque.autres_activites);
                 }
                 if (parsedData && parsedData.erp.descriptif_technique.analyse_risque?.type_cloisonnement) {
                     parsedData.erp.descriptif_technique.analyse_risque.type_cloisonnement = new Set(parsedData.erp.descriptif_technique.analyse_risque.type_cloisonnement);
@@ -641,8 +641,8 @@ export class ERPAPI extends Core {
                     }
                 }
                 const parsedData = JSON.parse(data);
-                if (parsedData && parsedData.descriptif_technique.analyse_risque?.activites_secondaire) {
-                    parsedData.descriptif_technique.analyse_risque.activites_secondaire = new Set(parsedData.descriptif_technique.analyse_risque.activites_secondaire);
+                if (parsedData && parsedData.descriptif_technique.analyse_risque?.autres_activites) {
+                    parsedData.descriptif_technique.analyse_risque.autres_activites = new Set(parsedData.descriptif_technique.analyse_risque.autres_activites);
                 }
                 if (parsedData && parsedData.descriptif_technique.analyse_risque?.type_cloisonnement) {
                     parsedData.descriptif_technique.analyse_risque.type_cloisonnement = new Set(parsedData.descriptif_technique.analyse_risque.type_cloisonnement);
@@ -680,8 +680,8 @@ export class ERPAPI extends Core {
                     }
                 }
                 const parsedData = JSON.parse(data);
-                if (parsedData && parsedData.descriptif_technique.analyse_risque?.activites_secondaire) {
-                    parsedData.descriptif_technique.analyse_risque.activites_secondaire = new Set(parsedData.descriptif_technique.analyse_risque.activites_secondaire);
+                if (parsedData && parsedData.descriptif_technique.analyse_risque?.autres_activites) {
+                    parsedData.descriptif_technique.analyse_risque.autres_activites = new Set(parsedData.descriptif_technique.analyse_risque.autres_activites);
                 }
                 if (parsedData && parsedData.descriptif_technique.analyse_risque?.type_cloisonnement) {
                     parsedData.descriptif_technique.analyse_risque.type_cloisonnement = new Set(parsedData.descriptif_technique.analyse_risque.type_cloisonnement);

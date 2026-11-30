@@ -2,5 +2,5 @@
 
 export type Degagement = {
     'nombre_degagements': number;
-    'nombre_unite_passage': number;
+    'nombre_unites_passage': number;
 };
