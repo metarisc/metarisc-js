@@ -15,6 +15,34 @@ export class CommissionsAPI extends Core {
     }
     
     /**
+     * Suppression d'une commission existante.
+     */
+    deleteCommission(
+        commissionId: string
+    ) : Promise<AxiosResponse<void>>
+    {
+        const pathVariable = { 'commission_id': (new String(commissionId)).toString() };
+        return this.request({
+            method: 'DELETE',
+            endpoint: Utils.constructPath(pathVariable, '/commissions/{commission_id}'),
+            transformResponse: [(data, _headers, status) => {
+                if (!data) return data;
+                if (status !== undefined && status >= 400) {
+                    // Réponse d'erreur : on tente de parser le JSON (ex: application/problem+json)
+                    // pour que error.response.data soit exploitable, sinon on garde le corps brut.
+                    try {
+                        return JSON.parse(data);
+                    } catch {
+                        return data;
+                    }
+                }
+                const parsedData = JSON.parse(data);
+                return parsedData;
+            }]
+        });
+    }
+    
+    /**
      * Suppression d'un passage en commission.
      */
     deletePassageDatesCommission(
@@ -184,7 +212,7 @@ export class CommissionsAPI extends Core {
      */
     paginateCommissions(
         libelle? : string,
-        type? : 'Sous-commission départementale' | 'Commission communale' | 'Commission intercommunale' | 'Commission d\'arrondissement' | 'CoDERST'
+        type? : 'Sous-commission départementale' | 'Commission communale' | 'Commission intercommunale' | 'Commission d\'arrondissement' | 'CCSDA'
     ) : Collection<Commission>
     {
         const pathVariable = { };

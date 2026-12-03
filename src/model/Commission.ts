@@ -16,5 +16,5 @@ export enum TypeEnum {
     COMMISSION_COMMUNALE = 'Commission communale',
     COMMISSION_INTERCOMMUNALE = 'Commission intercommunale',
     COMMISSION_DARRONDISSEMENT = 'Commission d\'arrondissement',
-    CO_DERST = 'CoDERST'
+    CCSDA = 'CCSDA'
 }
