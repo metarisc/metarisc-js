@@ -30,6 +30,8 @@ export { FeedAPI } from './api/FeedAPI';
 
 export { GeoservicesAPI } from './api/GeoservicesAPI';
 
+export { GroupesDeDossiersAPI } from './api/GroupesDeDossiersAPI';
+
 export { HealthcheckAPI } from './api/HealthcheckAPI';
 
 export { MainsCourantesAPI } from './api/MainsCourantesAPI';

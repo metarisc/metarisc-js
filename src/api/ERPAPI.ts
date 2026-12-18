@@ -231,7 +231,7 @@ export class ERPAPI extends Core {
         categorie? : string | Array<string>,
         erpRattacheA? : string,
         titulaires? : string,
-        genre? : 'cellule' | 'erp',
+        genre? : 'cellule' | 'erp' | 'manifestation_temporaire',
         statut? : string | Array<string>,
         metariscErpId? : string,
         erpLieType? : string | Array<string>
