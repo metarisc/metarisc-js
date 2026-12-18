@@ -26,6 +26,7 @@ export class Metarisc extends Core
     public prescriptions: resources.PrescriptionsAPI;
     public utilisateurs: resources.UtilisateursAPI;
     public erp: resources.ERPAPI;
+    public groupe_dossiers: resources.GroupesDeDossiersAPI;
     public dossiers_affectations: resources.DossiersAffectationsAPI;
     public mains_courantes: resources.MainsCourantesAPI;
     public anomalies: resources.AnomaliesAPI;
@@ -70,6 +71,7 @@ export class Metarisc extends Core
                     case 'prescriptions': return new resources.PrescriptionsAPI(config, tmpClient);
                     case 'utilisateurs': return new resources.UtilisateursAPI(config, tmpClient);
                     case 'erp': return new resources.ERPAPI(config, tmpClient);
+                    case 'groupe_dossiers': return new resources.GroupesDeDossiersAPI(config, tmpClient);
                     case 'dossiers_affectations': return new resources.DossiersAffectationsAPI(config, tmpClient);
                     case 'mains_courantes': return new resources.MainsCourantesAPI(config, tmpClient);
                     case 'anomalies': return new resources.AnomaliesAPI(config, tmpClient);

@@ -82,6 +82,35 @@ export class DossiersAPI extends Core {
     }
     
     /**
+     * Dissocie un ERP secondaire du dossier. Les données de l'ERP (avis d'exploitation, dernière visite, prochaine visite, prescriptions) sont recalculées sans ce dossier. Sans effet si l'ERP n'est pas associé.
+     */
+    deleteErpAutresErpsDossier(
+        dossierId: string,
+        erpId: string
+    ) : Promise<AxiosResponse<void>>
+    {
+        const pathVariable = { 'dossier_id': (new String(dossierId)).toString(), 'erp_id': (new String(erpId)).toString() };
+        return this.request({
+            method: 'DELETE',
+            endpoint: Utils.constructPath(pathVariable, '/dossiers/{dossier_id}/autres_erps/{erp_id}'),
+            transformResponse: [(data, _headers, status) => {
+                if (!data) return data;
+                if (status !== undefined && status >= 400) {
+                    // Réponse d'erreur : on tente de parser le JSON (ex: application/problem+json)
+                    // pour que error.response.data soit exploitable, sinon on garde le corps brut.
+                    try {
+                        return JSON.parse(data);
+                    } catch {
+                        return data;
+                    }
+                }
+                const parsedData = JSON.parse(data);
+                return parsedData;
+            }]
+        });
+    }
+    
+    /**
      * Liste des affectations du dossier.
      */
     getAffectationsDossier(
@@ -704,6 +733,54 @@ export class DossiersAPI extends Core {
                 const parsedData = JSON.parse(data);
                 if (parsedData && parsedData.utilisateur?.roles) {
                     parsedData.utilisateur.roles = new Set(parsedData.utilisateur.roles);
+                }
+                return parsedData;
+            }],
+            body: Utils.payloadFilter(params)
+        });
+    }
+    
+    /**
+     * Associe un ERP secondaire au dossier sans modifier son ERP principal. Le dossier apparaît dans la liste des dossiers de cet ERP et l'impacte comme son ERP principal (avis d'exploitation, dernière visite, prochaine visite, prescriptions). Sans effet si l'ERP est déjà associé.
+     */
+    postAutresErpsDossier(
+        dossierId: string,
+        params : any
+    ) : Promise<AxiosResponse<Dossier>>
+    {
+        const pathVariable = { 'dossier_id': (new String(dossierId)).toString() };
+        return this.request({
+            method: 'POST',
+            endpoint: Utils.constructPath(pathVariable, '/dossiers/{dossier_id}/autres_erps'),
+            transformResponse: [(data, _headers, status) => {
+                if (!data) return data;
+                if (status !== undefined && status >= 400) {
+                    // Réponse d'erreur : on tente de parser le JSON (ex: application/problem+json)
+                    // pour que error.response.data soit exploitable, sinon on garde le corps brut.
+                    try {
+                        return JSON.parse(data);
+                    } catch {
+                        return data;
+                    }
+                }
+                const parsedData = JSON.parse(data);
+                if (parsedData && parsedData.createur?.roles) {
+                    parsedData.createur.roles = new Set(parsedData.createur.roles);
+                }
+                if (parsedData && parsedData.modules) {
+                    parsedData.modules = new Set(parsedData.modules);
+                }
+                if (parsedData && parsedData.workflows_actifs) {
+                    parsedData.workflows_actifs = new Set(parsedData.workflows_actifs);
+                }
+                if (parsedData && parsedData.erp.descriptif_technique.analyse_risque?.autres_activites) {
+                    parsedData.erp.descriptif_technique.analyse_risque.autres_activites = new Set(parsedData.erp.descriptif_technique.analyse_risque.autres_activites);
+                }
+                if (parsedData && parsedData.erp.descriptif_technique.analyse_risque?.type_cloisonnement) {
+                    parsedData.erp.descriptif_technique.analyse_risque.type_cloisonnement = new Set(parsedData.erp.descriptif_technique.analyse_risque.type_cloisonnement);
+                }
+                if (parsedData && parsedData.erp.descriptif_technique.analyse_risque?.type_de_chauffage) {
+                    parsedData.erp.descriptif_technique.analyse_risque.type_de_chauffage = new Set(parsedData.erp.descriptif_technique.analyse_risque.type_de_chauffage);
                 }
                 return parsedData;
             }],
