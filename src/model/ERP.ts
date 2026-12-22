@@ -3,6 +3,7 @@ import { AdressePostale } from './AdressePostale';
 import { Commission } from './Commission';
 import { DescriptifTechniqueERPBase } from './DescriptifTechniqueERPBase';
 import { ERPLie } from './ERPLie';
+import { GroupeDossiers } from './GroupeDossiers';
 import { ReferenceExterieure } from './ReferenceExterieure';
 import { SiteGeographique } from './SiteGeographique';
 import { TexteApplicable } from './TexteApplicable';
@@ -21,7 +22,7 @@ export type ERP = {
     'date_derniere_visite': Date | null;
     'notes_internes': string | null;
     'references_exterieures': Array<ReferenceExterieure>;
-    'a_visiter_en': string | null;
+    'mois_annee_a_visiter': string | null;
     'sites_geographiques': Array<SiteGeographique>;
     'commission_de_securite': Commission | null;
     'titulaires': Array<Utilisateur>;
@@ -32,6 +33,7 @@ export type ERP = {
     'resume_historique': string | null;
     'appliquer_avis_exploitation'?: boolean | null;
     'duree_visite_estimee'?: number | null;
+    'groupe_dossiers'?: GroupeDossiers | null;
 };
 
 export enum AvisExploitationEnum {
@@ -41,5 +43,6 @@ export enum AvisExploitationEnum {
 
 export enum GenreEnum {
     CELLULE = 'cellule',
-    ERP = 'erp'
+    ERP = 'erp',
+    MANIFESTATION_TEMPORAIRE = 'manifestation_temporaire'
 }

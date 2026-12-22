@@ -82,6 +82,35 @@ export class DossiersAPI extends Core {
     }
     
     /**
+     * Dissocie un ERP secondaire du dossier. Les données de l'ERP (avis d'exploitation, dernière visite, prochaine visite, prescriptions) sont recalculées sans ce dossier. Sans effet si l'ERP n'est pas associé.
+     */
+    deleteErpAutresErpsDossier(
+        dossierId: string,
+        erpId: string
+    ) : Promise<AxiosResponse<void>>
+    {
+        const pathVariable = { 'dossier_id': (new String(dossierId)).toString(), 'erp_id': (new String(erpId)).toString() };
+        return this.request({
+            method: 'DELETE',
+            endpoint: Utils.constructPath(pathVariable, '/dossiers/{dossier_id}/autres_erps/{erp_id}'),
+            transformResponse: [(data, _headers, status) => {
+                if (!data) return data;
+                if (status !== undefined && status >= 400) {
+                    // Réponse d'erreur : on tente de parser le JSON (ex: application/problem+json)
+                    // pour que error.response.data soit exploitable, sinon on garde le corps brut.
+                    try {
+                        return JSON.parse(data);
+                    } catch {
+                        return data;
+                    }
+                }
+                const parsedData = JSON.parse(data);
+                return parsedData;
+            }]
+        });
+    }
+    
+    /**
      * Liste des affectations du dossier.
      */
     getAffectationsDossier(
@@ -712,6 +741,54 @@ export class DossiersAPI extends Core {
     }
     
     /**
+     * Associe un ERP secondaire au dossier sans modifier son ERP principal. Le dossier apparaît dans la liste des dossiers de cet ERP et l'impacte comme son ERP principal (avis d'exploitation, dernière visite, prochaine visite, prescriptions). Sans effet si l'ERP est déjà associé.
+     */
+    postAutresErpsDossier(
+        dossierId: string,
+        params : any
+    ) : Promise<AxiosResponse<Dossier>>
+    {
+        const pathVariable = { 'dossier_id': (new String(dossierId)).toString() };
+        return this.request({
+            method: 'POST',
+            endpoint: Utils.constructPath(pathVariable, '/dossiers/{dossier_id}/autres_erps'),
+            transformResponse: [(data, _headers, status) => {
+                if (!data) return data;
+                if (status !== undefined && status >= 400) {
+                    // Réponse d'erreur : on tente de parser le JSON (ex: application/problem+json)
+                    // pour que error.response.data soit exploitable, sinon on garde le corps brut.
+                    try {
+                        return JSON.parse(data);
+                    } catch {
+                        return data;
+                    }
+                }
+                const parsedData = JSON.parse(data);
+                if (parsedData && parsedData.createur?.roles) {
+                    parsedData.createur.roles = new Set(parsedData.createur.roles);
+                }
+                if (parsedData && parsedData.modules) {
+                    parsedData.modules = new Set(parsedData.modules);
+                }
+                if (parsedData && parsedData.workflows_actifs) {
+                    parsedData.workflows_actifs = new Set(parsedData.workflows_actifs);
+                }
+                if (parsedData && parsedData.erp.descriptif_technique.analyse_risque?.autres_activites) {
+                    parsedData.erp.descriptif_technique.analyse_risque.autres_activites = new Set(parsedData.erp.descriptif_technique.analyse_risque.autres_activites);
+                }
+                if (parsedData && parsedData.erp.descriptif_technique.analyse_risque?.type_cloisonnement) {
+                    parsedData.erp.descriptif_technique.analyse_risque.type_cloisonnement = new Set(parsedData.erp.descriptif_technique.analyse_risque.type_cloisonnement);
+                }
+                if (parsedData && parsedData.erp.descriptif_technique.analyse_risque?.type_de_chauffage) {
+                    parsedData.erp.descriptif_technique.analyse_risque.type_de_chauffage = new Set(parsedData.erp.descriptif_technique.analyse_risque.type_de_chauffage);
+                }
+                return parsedData;
+            }],
+            body: Utils.payloadFilter(params)
+        });
+    }
+    
+    /**
      * Ajout d'un contact.
      */
     postContactsDossier(
@@ -813,6 +890,53 @@ export class DossiersAPI extends Core {
         return this.request({
             method: 'POST',
             endpoint: Utils.constructPath(pathVariable, '/dossiers/{dossier_id}'),
+            transformResponse: [(data, _headers, status) => {
+                if (!data) return data;
+                if (status !== undefined && status >= 400) {
+                    // Réponse d'erreur : on tente de parser le JSON (ex: application/problem+json)
+                    // pour que error.response.data soit exploitable, sinon on garde le corps brut.
+                    try {
+                        return JSON.parse(data);
+                    } catch {
+                        return data;
+                    }
+                }
+                const parsedData = JSON.parse(data);
+                if (parsedData && parsedData.createur?.roles) {
+                    parsedData.createur.roles = new Set(parsedData.createur.roles);
+                }
+                if (parsedData && parsedData.modules) {
+                    parsedData.modules = new Set(parsedData.modules);
+                }
+                if (parsedData && parsedData.workflows_actifs) {
+                    parsedData.workflows_actifs = new Set(parsedData.workflows_actifs);
+                }
+                if (parsedData && parsedData.erp.descriptif_technique.analyse_risque?.autres_activites) {
+                    parsedData.erp.descriptif_technique.analyse_risque.autres_activites = new Set(parsedData.erp.descriptif_technique.analyse_risque.autres_activites);
+                }
+                if (parsedData && parsedData.erp.descriptif_technique.analyse_risque?.type_cloisonnement) {
+                    parsedData.erp.descriptif_technique.analyse_risque.type_cloisonnement = new Set(parsedData.erp.descriptif_technique.analyse_risque.type_cloisonnement);
+                }
+                if (parsedData && parsedData.erp.descriptif_technique.analyse_risque?.type_de_chauffage) {
+                    parsedData.erp.descriptif_technique.analyse_risque.type_de_chauffage = new Set(parsedData.erp.descriptif_technique.analyse_risque.type_de_chauffage);
+                }
+                return parsedData;
+            }],
+            body: Utils.payloadFilter(params)
+        });
+    }
+    
+    /**
+     * Crée un dossier de type ERP sans le rattacher à un ERP. Le rattachement pourra être effectué ultérieurement.
+     */
+    post(
+        params : any
+    ) : Promise<AxiosResponse<Dossier>>
+    {
+        const pathVariable = { };
+        return this.request({
+            method: 'POST',
+            endpoint: Utils.constructPath(pathVariable, '/dossiers'),
             transformResponse: [(data, _headers, status) => {
                 if (!data) return data;
                 if (status !== undefined && status >= 400) {
@@ -1135,6 +1259,54 @@ export class DossiersAPI extends Core {
                 const parsedData = JSON.parse(data);
                 return parsedData;
             }]
+        });
+    }
+    
+    /**
+     * Rattache au dossier un ERP de la même organisation. Cette opération concerne uniquement les dossiers ERP non encore rattachés. Répéter la requête avec le même ERP est sans effet ; un dossier déjà rattaché à un autre ERP ne peut pas être modifié par cette opération.
+     */
+    putErpDossier(
+        dossierId: string,
+        params : any
+    ) : Promise<AxiosResponse<Dossier>>
+    {
+        const pathVariable = { 'dossier_id': (new String(dossierId)).toString() };
+        return this.request({
+            method: 'PUT',
+            endpoint: Utils.constructPath(pathVariable, '/dossiers/{dossier_id}/erp'),
+            transformResponse: [(data, _headers, status) => {
+                if (!data) return data;
+                if (status !== undefined && status >= 400) {
+                    // Réponse d'erreur : on tente de parser le JSON (ex: application/problem+json)
+                    // pour que error.response.data soit exploitable, sinon on garde le corps brut.
+                    try {
+                        return JSON.parse(data);
+                    } catch {
+                        return data;
+                    }
+                }
+                const parsedData = JSON.parse(data);
+                if (parsedData && parsedData.createur?.roles) {
+                    parsedData.createur.roles = new Set(parsedData.createur.roles);
+                }
+                if (parsedData && parsedData.modules) {
+                    parsedData.modules = new Set(parsedData.modules);
+                }
+                if (parsedData && parsedData.workflows_actifs) {
+                    parsedData.workflows_actifs = new Set(parsedData.workflows_actifs);
+                }
+                if (parsedData && parsedData.erp.descriptif_technique.analyse_risque?.autres_activites) {
+                    parsedData.erp.descriptif_technique.analyse_risque.autres_activites = new Set(parsedData.erp.descriptif_technique.analyse_risque.autres_activites);
+                }
+                if (parsedData && parsedData.erp.descriptif_technique.analyse_risque?.type_cloisonnement) {
+                    parsedData.erp.descriptif_technique.analyse_risque.type_cloisonnement = new Set(parsedData.erp.descriptif_technique.analyse_risque.type_cloisonnement);
+                }
+                if (parsedData && parsedData.erp.descriptif_technique.analyse_risque?.type_de_chauffage) {
+                    parsedData.erp.descriptif_technique.analyse_risque.type_de_chauffage = new Set(parsedData.erp.descriptif_technique.analyse_risque.type_de_chauffage);
+                }
+                return parsedData;
+            }],
+            body: Utils.payloadFilter(params)
         });
     }
     

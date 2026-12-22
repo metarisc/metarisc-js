@@ -6,6 +6,7 @@ export type PassageCommission = {
     'id': string;
     'date_debut': Date;
     'date_fin': Date;
+    'date_envoi_convocations'?: Date | null;
     'type': TypeEnum;
     'libelle': string;
     'raison_reprogrammation': string | null;
