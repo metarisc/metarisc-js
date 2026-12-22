@@ -8,7 +8,7 @@ export type DossierErp = DossierBase & {
 
     'type': TypeEnum;
 
-    'erp': ERP;
+    'erp'?: ERP | null;
 
     'numero_urbanisme': string | null;
 

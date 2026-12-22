@@ -161,13 +161,19 @@ export class DatesPassageCommissionAPI extends Core {
      * Récupération d'une liste de dossiers à l'ordre du jour liés à une date de passage en commission.
      */
     paginateCommissionDateDossiers(
-        dateId: string
+        dateId: string,
+        sort? : 'numero_proces_verbal' | '-numero_proces_verbal',
+        numeroProcesVerbal? : string
     ) : Collection<PassageCommissionDossier>
     {
         const pathVariable = { 'date_id': (new String(dateId)).toString() };
         return this.collect({
             method: 'GET',
             endpoint: Utils.constructPath(pathVariable, '/dates_passage_commission/{date_id}/ordre_du_jour'),
+            params: Utils.payloadFilter({
+                'sort': sort === undefined ? undefined : (new String(sort)).toString(), 
+                'numero_proces_verbal': numeroProcesVerbal === undefined ? undefined : (new String(numeroProcesVerbal)).toString()
+            }),
             transformResponse: [(data, _headers, status) => {
                 if (!data) return data;
                 if (status !== undefined && status >= 400) {
