@@ -53,7 +53,7 @@ export enum TypeEnum {
     ERP_CAHIER_DES_CHARGES_SSI = 'erp:cahier_des_charges_ssi',
     ERP_ETUDE_SUITE_A_UN_AVIS_DIFFERE = 'erp:etude_suite_a_un_avis_differe',
     ERP_VISITE_PERIODIQUE = 'erp:visite_periodique',
-    ERP_VISITE_RECEPTION = 'erp:visite_reception',
+    ERP_VISITE_RECEPTION_DE_TRAVAUX = 'erp:visite_reception_de_travaux',
     ERP_VISITE_AVANT_OUVERTURE = 'erp:visite_avant_ouverture',
     ERP_VISITE_CONTROLE = 'erp:visite_controle',
     ERP_VISITE_INOPINEE = 'erp:visite_inopinee',
